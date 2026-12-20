@@ -171,6 +171,8 @@ tr.pick:hover td{background:#E2EBF6}
     <button class="hbtn" onclick="openMe()">Кто я?</button>
     <button class="hbtn" onclick="showRef('fines')">Штрафы (прил. № 12)</button>
     <button class="hbtn" onclick="showRef('cats')">Этапы по категориям</button>
+    <button class="hbtn" onclick="checkUpdate()">Обновить</button>
+
    
   </div>
 </div>
@@ -528,7 +530,42 @@ function resetAll(){ if(!confirm('Удалить ВСЕ данные сесси�
 function openData(){ fillHeaderInputs(); showM('mData'); }
 function saveH(){ S.header={rca:document.getElementById('hRca').value.trim(),date:document.getElementById('hDate').value.trim(),kind:document.getElementById('hKind').value.trim()}; save(); renderView(); showOk('Шапка сеанса сохранена'); }
 function fillHeaderInputs(){ document.getElementById('hRca').value=S.header.rca||''; document.getElementById('hDate').value=S.header.date||''; document.getElementById('hKind').value=S.header.kind||''; }
-window.addEventListener('DOMContentLoaded',function(){ renderTabs(); renderView(); });
+window.addEventListener('DOMContentLoaded',function(){
+  renderTabs(); renderView();
+  fetch('version.json?t='+Date.now()).then(function(r){return r.json();}).then(function(d){
+    if(String(d.version)!==APP_VERSION && confirm('Вышла новая версия ('+d.version+'). Обновить?')) updateNow();
+  }).catch(function(){});
+});
+
+/* ===== обновление приложения ===== */
+var APP_VERSION='37';
+
+function checkUpdate(){
+  fetch('version.json?t='+Date.now())
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if(String(d.version)!==APP_VERSION){
+        if(confirm('Доступна новая версия ('+d.version+'). Обновить сейчас?')) updateNow();
+      } else showOk('У вас установлена последняя версия');
+    })
+    .catch(function(){ showErr('Не удалось проверить обновления (нет сети?)'); });
+}
+
+function updateNow(){
+  var reload=function(){ location.reload(); };
+  if('caches' in window){
+    caches.keys().then(function(keys){
+      return Promise.all(keys.map(function(k){ return caches.delete(k); }));
+    }).then(function(){
+      if(navigator.serviceWorker){
+        navigator.serviceWorker.getRegistrations().then(function(rs){
+          rs.forEach(function(r){ r.unregister(); });
+          reload();
+        });
+      } else reload();
+    });
+  } else reload();
+}
 
 /* НЕ ТРОГАТЬ: ЗАГРУЗКА — начало зоны загрузки (файл). Правки только по прямой команде пользователя. */
 /* ===== загрузка из файла ===== */
