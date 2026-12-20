@@ -546,7 +546,7 @@ if(vl){
 });
 
 /* ===== обновление приложения ===== */
-var APP_VERSION='43';
+var APP_VERSION='44';
 
 function checkUpdate(){
   fetch('version.json?t='+Date.now())
@@ -575,7 +575,7 @@ function updateNow(){
     .then(function(data){
       var remote = String(data.version);
       if(remote === APP_VERSION){
-        updStatus('У вас последняя версия (' + APP_VERSION + ')', '#1f4d33');
+        updStatus('У вас последняя версия (' + APP_VERSION + ')', '#fff');
         if(btn){ btn.disabled = false; btn.style.opacity = ''; }
         return;
       }
@@ -583,7 +583,7 @@ function updateNow(){
       if(navigator.serviceWorker){
         navigator.serviceWorker.getRegistrations().then(function(regs){
           regs.forEach(function(r){ r.unregister(); });
-          updStatus('Обновление загружено. Перезагрузите страницу — откроется версия ' + remote, '#b00020');
+          updStatus('Обновление загружено. Перезагрузите страницу — откроется версия ' + remote, '#fff');
           if(btn){ btn.disabled = false; btn.style.opacity = ''; }
         });
       } else {
@@ -592,7 +592,7 @@ function updateNow(){
       }
     })
     .catch(function(){
-      updStatus('Не удалось проверить обновления — проверьте интернет', '#b00020');
+      updStatus('Не удалось проверить обновления — проверьте интернет', '#fff');
       if(btn){ btn.disabled = false; btn.style.opacity = ''; }
     });
 }
