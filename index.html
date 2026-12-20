@@ -172,12 +172,11 @@ tr.pick:hover td{background:#E2EBF6}
     <button class="hbtn" onclick="openMe()">Кто я?</button>
     <button class="hbtn" onclick="showRef('fines')">Штрафы (прил. № 12)</button>
     <button class="hbtn" onclick="showRef('cats')">Этапы по категориям</button>
-    <button class="hbtn" onclick="checkUpdate()">Обновить</button>
+    <button id="btnUpdate" onclick="updateNow()">Обновить</button>
     <div id="updStatus" style="min-height:20px;font-size:13px;margin-top:6px;"></div>
   </div>
 </div>
-  <button id="btnUpdate" onclick="updateNow()">Обновить</button>
-
+  
 <div id="tabs" class="tabs"></div>
 <div id="view" class="view"></div>
 <div>Разработка: Андрей Лебедев · <a href="https://sibraft.ru" ...>ТУРКЛУБ SibRaft</a> · 2026 · версия <span id="verLabel"></span></div>
@@ -547,7 +546,7 @@ if(vl){
 });
 
 /* ===== обновление приложения ===== */
-var APP_VERSION='42';
+var APP_VERSION='43';
 
 function checkUpdate(){
   fetch('version.json?t='+Date.now())
