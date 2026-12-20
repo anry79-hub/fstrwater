@@ -1098,6 +1098,10 @@ function loadFromSheet(){
     showErr('Таблица не читается ('+e.message+'). Проверьте: доступ «все, у кого ссылка — Читатель», и что лист называется именно так.');
   });
 }
+  if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('./sw.js');
+}
+
 </script>
 </body>
 </html>            
