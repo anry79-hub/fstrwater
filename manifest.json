@@ -7,7 +7,7 @@
   "scope": "./",
   "short_name": "Аттестация И-П",
   "start_url": "./index.html",
-  "theme_color": "#1f4d33",
+  "theme_color": "#0d2b73",
   "description": "Чеклисты аттестации инструкторов-проводников по водному туризму",
   "id": "fstrwater",
   "lang": "ru",
