@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Аттестация И-П — водный туризм</title>
+
 <style>
 :root{
   --blue:    #0039A6;  /* фирменный синий ФСТР */
@@ -104,6 +105,16 @@ tr.pick:hover td{background:#E2EBF6}
 
 .footer{text-align:center;padding:14px 0 20px;font-size:12px;color:var(--muted)}
 .footer a{color:var(--muted);text-decoration:underline}
+.hdr{ text-align:center; }
+.hbtns{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:8px;
+}
+#updStatus{ display:inline-block; margin:4px 0 0; }
 
 </style>
 
@@ -546,7 +557,7 @@ if(vl){
 });
 
 /* ===== обновление приложения ===== */
-var APP_VERSION='44';
+var APP_VERSION='45';
 
 function checkUpdate(){
   fetch('version.json?t='+Date.now())
