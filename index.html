@@ -5,42 +5,54 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Аттестация И-П — водный туризм</title>
 <style>
+:root{
+  --blue:    #0039A6;  /* фирменный синий ФСТР */
+  --blue-dk: #002C82;  /* тёмно-синий: hover, акценты */
+  --red:     #D52B1E;  /* фирменный красный: warn, ошибки */
+  --red-dk:  #A3261B;  /* тосты, серьёзные предупреждения */
+  --bg:      #EEF2F7;  /* фон страницы */
+  --ink:     #1C2330;  /* основной текст */
+  --muted:   #7A8699;  /* второстепенный текст */
+  --line:    #C5CEDB;  /* рамки таблиц и полей */
+  --th:      #E1E8F2;  /* шапки таблиц */
+  --ok:      #2F7D4E;  /* семантический «зачёт» — оставил зелёным сознательно */
+}
 *{box-sizing:border-box}
-body{margin:0;font:14px/1.45 system-ui,Segoe UI,Arial,sans-serif;background:#eef1ee;color:#222}
-.hdr{background:#1f4d33;color:#fff;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+body{margin:0;font:14px/1.45 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.hdr{background:var(--blue);color:#fff;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .htitle{font-size:19px;font-weight:700;flex:1;min-width:260px}
 .hbtns{display:flex;gap:8px;flex-wrap:wrap}
-.hbtn{background:#fff;border:1px solid #b9c4ba;border-radius:6px;padding:6px 12px;font-size:13px;cursor:pointer;color:#1f4d33;font-weight:600}
-.hbtn.hact{background:#fff}
+.hbtn{background:var(--blue)#;border:1px solid #b9c6dd;border-radius:6px;padding:6px 12px;font-size:13px;cursor:pointer;color:var(#fff);font-weight:600}
 
 /* крупная шапка ФСТР */
-.fstr{font-size:58px;font-weight:800;letter-spacing:10px;color:#1f4d33;text-align:center;padding:8px 0 0;margin:0;line-height:1;display:flex;align-items:center;justify-content:center;gap:18px}
+.fstr{font-size:58px;font-weight:800;letter-spacing:10px;color:var(--blue);text-align:center;padding:8px 0 0;margin:0;line-height:1;display:flex;align-items:center;justify-content:center;gap:18px}
 .fstr img{height:72px}
-.tabs{display:flex;gap:6px;background:#1f4d33;padding:0 16px 10px;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;background:var(--blue);padding:0 16px 10px;flex-wrap:wrap;margin-top:0;margin-bottom:12px}
 .tabs button{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;padding:7px 16px;border-radius:6px 6px 0 0;font-size:14px;cursor:pointer}
-.tabs button.on{background:#eef1ee;color:#1f4d33;border-color:#eef1ee;font-weight:600}
-.view{padding:14px 16px 60px}
+.tabs button.on{background:var(--bg);color:var(--blue);border-color:var(--bg);font-weight:600}
+.view{padding:10px 16px 60px}
 table.g{border-collapse:collapse;margin-top:8px}
-table.g td,table.g th{border:1px solid #c6cfc8;padding:5px 9px;text-align:left;vertical-align:top}
-table.g th{background:#dfe7e1;font-size:13px}
-.mut{color:#666;font-size:12.5px}
+table.g td,table.g th{border:1px solid var(--line);padding:5px 9px;text-align:left;vertical-align:top}
+table.g th{background:var(--th);font-size:13px}
+.mut{color:var(--muted);font-size:12.5px}
 .mrow{margin:10px 0}
-.btn{background:#2f7d4e;color:#fff;border:0;border-radius:6px;padding:7px 14px;font-size:13.5px;cursor:pointer}
-.btn:hover{filter:brightness(.95)}
-.btn.warn{background:#a33}
-.btn.sec{background:#8a9a8e}
-.inp{border:1px solid #b9c4ba;border-radius:5px;padding:6px 8px;font-size:13.5px}
+.btn{background:#fff;color:var(--blue);border:1px solid #b9c6dd;border-radius:6px;padding:7px 14px;font-size:13.5px;cursor:pointer}
+.btn:hover{background:#E8EEF8}
+.btn.warn{background:var(--red);border-color:var(--red);color:#fff}
+.btn.warn:hover{filter:brightness(.95)}
+.btn.sec{background:var(--muted);border-color:var(--muted);color:#fff}
+.inp{border:1px solid #b9c6dd;border-radius:5px;padding:6px 8px;font-size:13.5px}
 .tiny{max-width:92px;font-size:12px;padding:2px}
 .wtab{min-width:230px}.wname{min-width:260px}.wrole{min-width:360px}.fixw{width:110px}.chkt{width:96px}
-.bname{cursor:pointer;text-decoration:underline;text-decoration-color:#88a894}
-.gpart{background:#cfe0d4!important;font-size:12.5px;text-align:center}
+.bname{cursor:pointer;text-decoration:underline;text-decoration-color:#8fa3c4}
+.gpart{background:#DBE5F2!important;font-size:12.5px;text-align:center}
 .cellmark{cursor:pointer;font-size:16px;display:inline-block;min-width:20px;text-align:center}
-.cellmark.pass{color:#2f7d4e;font-weight:700}
-.cellmark.fail{color:#a33;font-weight:700}
-.cellmark.part{color:#c07a17;font-weight:700}
-.modal{position:fixed;inset:0;background:rgba(20,30,24,.5);display:none;align-items:flex-start;justify-content:center;z-index:50;overflow:auto;padding:36px 12px}
+.cellmark.pass{color:var(--ok);font-weight:700}
+.cellmark.fail{color:var(--red);font-weight:700}
+.cellmark.part{color:#C07A17;font-weight:700}
+.modal{position:fixed;inset:0;background:rgba(15,25,45,.5);display:none;align-items:flex-start;justify-content:center;z-index:50;overflow:auto;padding:36px 12px}
 .modal.show{display:flex}
-.mcard{background:#fff;border-radius:10px;max-width:780px;width:100%;padding:16px 20px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.mcard{background:#fff;border-radius:10px;max-width:min(780px,100vw);width:100%;padding:16px 20px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
 .mcard.wide{max-width:1000px}
 .mtitle{font-size:16px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px}
 .mtitle .x{margin-left:auto;cursor:pointer;font-size:18px;color:#777;padding:0 6px}
@@ -49,20 +61,20 @@ table.g th{background:#dfe7e1;font-size:13px}
 .fline{display:flex;gap:10px;align-items:center;margin:10px 0;flex-wrap:wrap}
 .mline{display:flex;gap:10px;margin:8px 0;align-items:center;flex-wrap:wrap}
 .prev{display:none;font-size:13px;margin:6px 0 10px}
-hr{border:0;border-top:1px solid #dfe5df;margin:12px 0}
+hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 .ckrow{display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-bottom:1px solid #eee}
-.ckrow .no{width:26px;flex:none;color:#666;font-size:12.5px;padding-top:2px}
+.ckrow .no{width:26px;flex:none;color:var(--muted);font-size:12.5px;padding-top:2px}
 .ckrow .tx{flex:1}
 .ckrow .pt{width:46px;flex:none;text-align:right;color:#555;font-size:12.5px}
-.cmt{border:1px solid #d5ddd6;border-radius:4px;padding:3px 6px;font-size:12.5px;margin-top:3px;width:100%}
+.cmt{border:1px solid #d5dce6;border-radius:4px;padding:3px 6px;font-size:12.5px;margin-top:3px;width:100%}
 .cmt::placeholder{color:#aaa}
-.sec-h{font-weight:700;margin:10px 0 4px;color:#1f4d33}
-.note{background:#f4f7f4;border-left:3px solid #2f7d4e;padding:6px 10px;margin:6px 0;font-size:12.5px}
+.sec-h{font-weight:700;margin:10px 0 4px;color:var(--blue)}
+.note{background:#F0F4FA;border-left:3px solid var(--blue);padding:6px 10px;margin:6px 0;font-size:12.5px}
 .sumline{margin-top:8px;font-weight:700}
-#toast{display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#8f2b2b;color:#fff;padding:10px 18px;border-radius:8px;z-index:99;max-width:86%;font-size:13.5px}
-#toast.ok{background:#2f7d4e}
-table.refT td,table.refT th{border:1px solid #c6cfc8;padding:5px 8px;font-size:12.5px;text-align:left;border-collapse:collapse}
-table.katT td,table.katT th{border:1px solid #c6cfc8;padding:4px 7px;font-size:12px;text-align:center;border-collapse:collapse}
+#toast{display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--red-dk);color:#fff;padding:10px 18px;border-radius:8px;z-index:99;max-width:86%;font-size:13.5px}
+#toast.ok{background:var(--ok)}
+table.refT td,table.refT th{border:1px solid var(--line);padding:5px 8px;font-size:12.5px;text-align:left;border-collapse:collapse}
+table.katT td,table.katT th{border:1px solid var(--line);padding:4px 7px;font-size:12px;text-align:center;border-collapse:collapse}
 table.katT td:first-child{text-align:left}
 .small{font-size:12.5px}
 .num{width:34px}
@@ -70,19 +82,9 @@ td.num{text-align:right;color:#555}
 @media print{.noprint,.hdr,.tabs,#toast{display:none}.view{padding:0}body{background:#fff}}
 .catc{width:86px;text-align:center}
 tr.pick{cursor:pointer}
-tr.pick:hover td{background:#e2efe6}
-.pass{color:#2f7d4e;font-weight:700}
-.fail{color:#a33;font-weight:700}
-
-/* читаемые кнопки в шапке */
-.btn { background:#ffffff !important; color:#1e5c38 !important; }
-.btn:hover { background:#e8efe9 !important; }
-
-/* уплотняем верх страницы */
-.fstr{padding:8px 0 0;margin:0}
-.hdr{margin-top:6px;margin-bottom:0}
-.tabs{margin-top:0;margin-bottom:12px}
-.view{padding-top:10px}
+tr.pick:hover td{background:#E2EBF6}
+.pass{color:var(--ok);font-weight:700}
+.fail{color:var(--red);font-weight:700}
 
 /* модалки на узких экранах */
 @media (max-width:600px){
@@ -94,13 +96,21 @@ tr.pick:hover td{background:#e2efe6}
   .fixw,.chkt{width:auto}
   table.g td,table.g th{padding:4px 6px}
 }
-.mcard{max-width:min(780px,100vw)}
+/* === Полноэкранная инструкция === */
+.helpscreen{display:none;position:fixed;inset:0;background:#fff;z-index:1000;overflow:auto}
+.helpwrap{max-width:800px;margin:0 auto;padding:16px}
+.helptop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+
+.footer{text-align:center;padding:14px 0 20px;font-size:12px;color:var(--muted)}
+.footer a{color:var(--muted);text-decoration:underline}
+
 </style>
+
 </head>
 <body>
-<div id="helpScreen" style="display:none;position:fixed;inset:0;background:#fff;z-index:1000;overflow:auto">
-  <div style="max-width:800px;margin:0 auto;padding:16px">
-    <div style="display:flex;justify-content:space-between;align-items:center">
+<div id="helpScreen" class="helpscreen">
+  <div class="helpwrap">
+    <div class="helptop">
       <h2>Инструкция</h2>
       <button class="btn" onclick="closeHelp()">✕ Закрыть</button>
     </div>
@@ -133,8 +143,8 @@ tr.pick:hover td{background:#e2efe6}
 </div>
 <div id="tabs" class="tabs"></div>
 <div id="view" class="view"></div>
-<div style="text-align:center;padding:14px 0 20px;font-size:12px;color:#8a9a8e">
-  Разработка: Андрей Лебедев · <a href="https://sibraft.ru/" target="_blank" rel="noopener" style="color:#8a9a8e;text-decoration:underline">ТУРКЛУБ SibRaft</a> · 2026
+<div class="footer">
+  Разработка: Андрей Лебедев · <a href="https://sibraft.ru/" target="_blank" rel="noopener">ТУРКЛУБ SibRaft</a> · 2026
 </div>
  
 <div class="modal" id="mData"><div class="mcard">
@@ -142,7 +152,7 @@ tr.pick:hover td{background:#e2efe6}
   <div class="frow"><label>РЦА</label><input class="inp" id="hRca" style="flex:1"></div>
   <div class="frow"><label>Дата аттестации</label><input class="inp" id="hDate" style="flex:1"></div>
   <div class="frow"><label>Вид туризма</label><input class="inp" id="hKind" style="flex:1" value="водный туризм"></div>
-  <div style="background:#e6f4ea;border:1px solid #2f7d4e;color:#1f5c38;border-radius:6px;padding:6px 10px;margin:8px 0;font-size:12.5px">✓ Загрузка данных из файла или с Google Таблиц.</div>
+  <div class="note">✓ Загрузка данных из файла или с Google Таблиц.</div>
   <div class="fline"><b>Загрузка из файла</b> <input type="file" id="fileIn" accept=".xlsx,.csv,.json" onchange="handleFile(this.files[0])"></div>
   <div id="filePrev" class="prev"></div>
   <div class="fline"><b>Google Таблицы</b> <input class="inp" id="gurl" style="flex:1" placeholder="https://docs.google.com/spreadsheets/d/…"> <button class="btn" onclick="loadGoogle()">Загрузить</button></div>
@@ -261,7 +271,7 @@ function vAssign(){
     var n=BLOCKS.filter(function(b){return S.asg[b.id]&&S.asg[b.id][c.id];}).length;
     return '<th class="fixw" title="'+esc(c.fio)+'">'+esc(short(c.fio))+(n?'<div class="mut" style="font-weight:400">блоков: '+n+'</div>':'')+'</th>';
   }).join('');
-  var T1H='#d9e6f4', T1='#eef4fb', T2H='#d9ecd7', T2='#eff7ec', ON='#2f7d32';
+  var T1H='#DBE5F2', T1='#EEF3FA', T2H='#DCE6F5', T2='#F3F7FC', ON='var(--ok)';
   var names={1:'Общетуристская подготовка', 2:'Специальная подготовка (водный туризм)'};
   var body='';
   [1,2].forEach(function(p){
@@ -291,7 +301,7 @@ function vMine(){
   if(!S.me) return '<div class="mut">Сначала выберите себя: кнопка «Кто я?» в шапке.</div>';
   var my=BLOCKS.filter(function(b){return S.asg[b.id]&&S.asg[b.id][S.me];});
   if(!my.length) return '<div class="mrow"><b>Мои блоки</b></div><div class="mut">Вам не назначен ни один блок. Назначьте их на вкладке «Назначение» (клик по клетке в вашей колонке).</div>';
-  var T1='#eef4fb', T2='#eff7ec';
+  var T1='#EEF3FA', T2='#F3F7FC';
   var names={1:'Общетуристская подготовка', 2:'Специальная подготовка (водный туризм)'};
   var body='';
   [1,2].forEach(function(p){
@@ -385,7 +395,7 @@ function pickMe(){ S.me=document.getElementById('meSel').value||null; save(); hi
 /* ===== отчёт ===== */
 function vRep(){
   var h=S.header;
-  var out='<div id="repArea"><h2 style="color:#1e5c38">Отчёт по аттестации</h2>'
+  var out='<div id="repArea"><h2 style="color:var(--blue)">Отчёт по аттестации</h2>'
    +'<div class="small">РЦА: '+esc(h.rca||'—')+' · Дата: '+esc(h.date||'—')+' · Вид туризма: '+esc(h.kind||'водный туризм')+'</div><br>';
   if(!S.applicants.length) out+='<div class="mut">Нет данных для отчёта.</div>';
   S.applicants.forEach(function(a,i){
